@@ -23,8 +23,6 @@ Every card has the same row of numbered holes along its top edge. Each hole is o
 
 To search, stand the deck on its edge, push one or two rods through from front to back, and lift. A closed hole catches a rod, so that card is **held** and rises. A card notched at every rod is **released** and stays on the table. Those are the cards that matched.
 
-![First lift: rods labelled by hole and question, 4 of 30 released, the reason written on the table](docs/media/screens/01-desktop-first-lift.png)
-
 The example used throughout (Ride = hole 1, Interpreter = hole 2):
 
 | Card | Hole 1 | Hole 2 | Ride rod | Interpreter rod | Both rods |
@@ -66,7 +64,6 @@ Browser checks (optional). These use Playwright with an **installed** Microsoft 
 
 ```bash
 npx playwright test              # e2e/: judge flow, walkthrough, print-fit (11 routes, monochrome), screenshots, 5N9-N57 collision (starts vite preview itself)
-NF_VIDEO=1 npx playwright test e2e/demo-video.spec.ts && node scripts/collect-videos.mjs   # browser demo clips → docs/media/video/ (needs `npx playwright install ffmpeg` once)
 node scripts/release-audit.mjs   # lists what goes into the public repo and scans it for private data
 node scripts/print-pdf.mjs       # with `npx vite preview --port 4173` running: renders every print route to test-results/print/*.pdf
 ```
@@ -122,6 +119,6 @@ Nothing is deployed or published without the project owner's authorization.
 - `src/`: pure logic, with no React, in `model/`, `physical/` (ideal sort), `written/` (written-answer search), `compare/`, `fit/`, `kit/`, `reentry/`, `io/`. UI is in `ui/` and print documents in `print/`.
 - `tests/`: Vitest suites. `tests/ideal` holds the ideal-sort properties and is kept separate from the `tests/geometry` checks.
 - `e2e/`: Playwright terminal verification.
-- `docs/`: verification log, Kiro evidence log (with hook run logs in `docs/evidence/`), hand-offs, submission drafts in `docs/submission/` (Devpost text, Kiro write-up, 90-second shot list, release checklist), screenshots in `docs/media/screens/` (before/after in `docs/media/before|after/`), browser clips in `docs/media/video/`, and the original brief (background only).
+- `docs/`: verification log, Kiro evidence log (with hook run logs in `docs/evidence/`), the two hand-offs, and the original brief (background only).
 
 License: MIT (see `LICENSE`). Fonts: Fira Sans and IBM Plex Mono via Fontsource, SIL Open Font License 1.1.

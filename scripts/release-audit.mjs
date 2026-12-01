@@ -1,21 +1,16 @@
-// Release audit: list what goes into the public repository (honouring .gitignore's top-level folders),
-// confirm required files, and scan text files for private machine data or credentials.
-// Writes release/repo-files.txt. Usage: node scripts/release-audit.mjs
-import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+// Release audit: list what goes into the public repository (tracked files plus any new file .gitignore does not
+// exclude, as git reports them), confirm required files, and scan text files for private machine data or credentials.
+// Writes release/repo-files.txt. Usage, from the repository root: node scripts/release-audit.mjs
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { homedir, userInfo } from 'node:os';
 
 const root = process.cwd();
-const IGNORE = new Set(['node_modules', 'dist', 'test-results', 'playwright-report', 'release', '.git']);
-const files = [];
-(function walk(d) {
-  for (const n of readdirSync(d)) {
-    const p = join(d, n);
-    const rel = relative(root, p).split(sep).join('/');
-    if (IGNORE.has(rel.split('/')[0])) continue;
-    statSync(p).isDirectory() ? walk(p) : files.push(rel);
-  }
-})(root);
+// Ask git instead of walking the folder, so every .gitignore rule applies, including nested ones such as docs/media/.
+const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { cwd: root, encoding: 'utf8' })
+  .split('\0')
+  .filter((f) => f && existsSync(join(root, f)));
 files.sort();
 mkdirSync(join(root, 'release'), { recursive: true });
 writeFileSync(join(root, 'release', 'repo-files.txt'), files.join('\n') + '\n');

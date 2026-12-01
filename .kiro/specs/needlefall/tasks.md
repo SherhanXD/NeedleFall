@@ -35,7 +35,7 @@ Spec: `needlefall` · Status: **Approved. All committed software tasks (S1–S19
 - [ ] **H7. Transcribe observations** into `docs/verification-log.md` (or send them to me to transcribe verbatim).
 - [ ] **H8. Screen and access review**: after S16 · about 0.5 h · HUMAN-1/2
 - [ ] **H9. Filming**: after S19, ideally after H6
-- [ ] **H10. Writing**: the Devpost text, Kiro write-up, and shot list. Drafts are ready in `docs/submission/` for you to review and edit.
+- [ ] **H10. Writing**: the Devpost text, Kiro write-up, and shot list. Drafts are in `docs/submission/` in the local copy, which is kept out of the public repository.
 - [ ] **H11. Authorize** any deployment, publishing, or submission.
 
 ---
@@ -126,7 +126,7 @@ Spec: `needlefall` · Status: **Approved. All committed software tasks (S1–S19
 
 ## Final refinement pass (authorized 2026-11-30, after S1–S19)
 
-Baseline: 160 unit/component/property tests, 19 Edge browser checks, clean install verified. **Result:** 167/167 (twice), 24/24 Edge browser checks plus 5 video segments, 11/11 print routes (fit, monochrome, kit ID), clean install repeated (167/167). After images: `docs/media/after/`. Found by playing the judge flow on the production build at 1366 × 768 and 390 px (before images: `docs/media/before/`). In priority order:
+Baseline: 160 unit/component/property tests, 19 Edge browser checks, clean install verified. **Result:** 167/167 (twice), 24/24 Edge browser checks plus 5 video segments, 11/11 print routes (fit, monochrome, kit ID), clean install repeated (167/167). After images: `docs/media/after/` (local copy only). Found by playing the judge flow on the production build at 1366 × 768 and 390 px (before images: `docs/media/before/`, local copy only). In priority order:
 
 - [x] **R1. Make the first lift explain itself.**
   - What is missing now: the rods on the deck are unlabelled orange stubs, the released tiles are too small to show their notches, and nothing on the table says why the cards fell.

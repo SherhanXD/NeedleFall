@@ -6,3 +6,12 @@ playwright-report/
 .DS_Store
 release/
 build/
+
+# Submission and video material: kept in the local copy, not published
+docs/submission/
+docs/media/
+scripts/video/
+scripts/gallery.mjs
+scripts/thumbnail.mjs
+scripts/collect-videos.mjs
+e2e/demo-video.spec.ts
