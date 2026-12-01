@@ -100,7 +100,9 @@ Add `?kit=draft` to print the kit from Make a kit. Details: [`docs/handoff-1-cal
 
 ## Deploy (static)
 
-`npm run build` writes a self-contained `dist/`. Hash routing and a relative base mean any static host works with no server configuration: GitHub Pages, Netlify, or an S3 bucket. Upload the contents of `dist/`.
+**GitHub Pages:** `.github/workflows/pages.yml` runs `npm ci`, `npm test` and `npm run build` (with `VITE_BASE=/NeedleFall/`) on every push to `main`, checks the bundle and base path, and deploys `dist/` to https://sherhanxd.github.io/NeedleFall/. The repository needs Settings → Pages → Source: **GitHub Actions**.
+
+**Anywhere else:** `npm run build` writes a self-contained `dist/` with a relative base. Hash routing means any static host works with no server configuration. Set `VITE_BASE=/Repo/` only for an absolute sub-path. Live check: `NF_LIVE_URL=<url> npx playwright test -c playwright.live.config.ts`.
 
 After the first load, the app keeps working if the connection drops. Reloading while offline (a service worker) is **not** supported in this release.
 
