@@ -1,0 +1,182 @@
+trigger: Kiro hook PostFileSave (.kiro/hooks/model-tests.json)
+started: 2026-12-01T01:28:25.301Z  finished: 2026-12-01T01:28:28.311Z
+node: v24.14.1  execPath: C:\Program Files\nodejs\node.exe
+hook cwd: c:\<project>  run cwd: c:\<project>
+stdin (hook event JSON, first 400 chars): {"session_id":"sess_<redacted>","hook_event_name":"PostFileSave","cwd":"c:\\<project>","file_path":"c:\\<project>\\src\\model\\geometry.ts"}
+command: npm run test:model  exit: 1
+--- stdout ---
+
+> needlefall@0.1.0 test:model
+> vitest run tests/ideal tests/geometry tests/model tests/arch --reporter=dot
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/<project>[39m
+
+
+
+[2m Test Files [22m [1m[31m13 failed[39m[22m[90m (13)[39m
+[2m      Tests [22m [2mno tests[22m
+[2m   Start at [22m 18:28:26
+[2m   Duration [22m 2.04s[2m (setup 98%, worker 2%)[22m
+
+
+--- stderr ---
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 13 [49m[22m[31m⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/arch/boundaries.test.ts[2m [ tests/arch/boundaries.test.ts ][22m
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'config')[39m
+[36m [2m❯[22m tests/arch/boundaries.test.ts:[2m19:1[22m[39m
+    [90m 17|[39m const imports = (p: string) => [...src(p).matchAll(/from\s+['"]([^'"]+…
+    [90m 18|[39m
+    [90m 19|[39m [34mdescribe[39m([32m'module boundaries'[39m[33m,[39m () [33m=>[39m {
+    [90m   |[39m [31m^[39m
+    [90m 20|[39m   [34mit[39m([32m'physical/ and written/ import only model/types'[39m[33m,[39m () [33m=>[39m {
+    [90m 21|[39m     for (const f of [...files('src/physical'), ...files('src/written')…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/arch/contrast.test.ts[2m [ tests/arch/contrast.test.ts ][22m
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'config')[39m
+[36m [2m❯[22m tests/arch/contrast.test.ts:[2m18:1[22m[39m
+    [90m 16|[39m const ratio = (a: string, b: string) => { const [x, y] = [lum(token(a)…
+    [90m 17|[39m
+    [90m 18|[39m [34mdescribe[39m([32m'palette contrast'[39m[33m,[39m () [33m=>[39m {
+    [90m   |[39m [31m^[39m
+    [90m 19|[39m   const text: [string, string][] = [['ink', 'paper'], ['ink-soft', 'pa…
+    [90m 20|[39m   for (const [fg, bg] of text) it(`text ${fg} on ${bg} ≥ 4.5:1`, () =>…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/geometry/calibration.test.ts[2m [ tests/geometry/calibration.test.ts ][22m
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'config')[39m
+[36m [2m❯[22m tests/geometry/calibration.test.ts:[2m14:1[22m[39m
+    [90m 12|[39m }[33m;[39m
+    [90m 13|[39m
+    [90m 14|[39m [34mdescribe[39m([32m'G3 calibration sheet'[39m[33m,[39m () [33m=>[39m {
+    [90m   |[39m [31m^[39m
+    [90m 15|[39m   it('body area sits inside US Letter portrait with 12.7 mm margins an…
+    [90m 16|[39m     expect(CONTENT.w).toBeCloseTo(LETTER.widthMm - 2 * LETTER.marginMm…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/geometry/fit.test.ts[2m [ tests/geometry/fit.test.ts ][22m
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'config')[39m
+[36m [2m❯[22m tests/geometry/fit.test.ts:[2m13:1[22m[39m
+    [90m 11|[39m const note = (notes: ReturnType<typeof fitCheck>, scope: string) => no…
+    [90m 12|[39m
+    [90m 13|[39m [34mdescribe[39m([32m'G4 fit thresholds are hypotheses until observed'[39m[33m,[39m () [33m=>[39m {
+    [90m   |[39m [31m^[39m
+    [90m 14|[39m   it('every threshold is labelled Hypothesis with no observed value', …
+    [90m 15|[39m     [35mfor[39m ([35mconst[39m t [35mof[39m [33mObject[39m[33m.[39m[34mvalues[39m([33mTHRESHOLDS[39m)) {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/geometry/layout.test.ts[2m [ tests/geometry/layout.test.ts ][22m
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'config')[39m
+[36m [2m❯[22m tests/geometry/layout.test.ts:[2m9:1[22m[39m
+    [90m  7|[39m import { FORMAT_FINGERPRINTS, alignmentFingerprint } from '../../src/m…
+    [90m  8|[39m
+    [90m  9|[39m [34mdescribe[39m([32m'G1 card layout'[39m[33m,[39m () [33m=>[39m {
+    [90m   |[39m [31m^[39m
+    [90m 10|[39m   it('holes, notches stay inside the card and clear of each other, the…
+    [90m 11|[39m     fc[33m.[39m[34massert[39m(
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/model/fixtures.test.ts[2m [ tests/model/fixtures.test.ts ][22m
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'config')[39m
+[36m [2m❯[22m tests/model/fixtures.test.ts:[2m15:1[22m[39m
+    [90m 13|[39m [35mconst[39m searched [33m=[39m [34mtriage[39m([33mDEMO_CARDS[39m)[33m.[39msearched[33m;[39m
+    [90m 14|[39m
+    [90m 15|[39m [34mdescribe[39m([32m'A/B/C (R1)'[39m[33m,[39m () [33m=>[39m {
+    [90m   |[39m [31m^[39m
+    [90m 16|[39m   it('Ride alone releases A and B; Interpreter alone releases A and C;…
+    [90m 17|[39m     [34mexpect[39m([34mrun[39m([33mABC_CARDS[39m[33m,[39m [[34m1[39m])[33m.[39mreleased)[33m.[39m[34mtoEqual[39m([[32m'A'[39m[33m,[39m [32m'B'[39m])[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/model/kitId.test.ts[2m [ tests/model/kitId.test.ts ][22m
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'config')[39m
+[36m [2m❯[22m tests/model/kitId.test.ts:[2m11:1[22m[39m
+    [90m  9|[39m const relabel = (k: Kit, f: (s: string, i: number) => string) => k.que…
+    [90m 10|[39m
+    [90m 11|[39m [34mdescribe[39m([32m'kit compatibility ID'[39m[33m,[39m () [33m=>[39m {
+    [90m   |[39m [31m^[39m
+    [90m 12|[39m   [34mit[39m([32m'has the printed XXX-XXX shape'[39m[33m,[39m () [33m=>[39m {
+    [90m 13|[39m     fc[33m.[39m[34massert[39m(fc[33m.[39m[34mproperty[39m(kitArb[33m,[39m (k) [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/model/print.test.ts[2m [ tests/model/print.test.ts ][22m
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'config')[39m
+[36m [2m❯[22m tests/model/print.test.ts:[2m9:1[22m[39m
+    [90m  7|[39m [35mimport[39m type { [33mPosition[39m } [35mfrom[39m [32m'../../src/model/types'[39m[33m;[39m
+    [90m  8|[39m
+    [90m  9|[39m [34mdescribe[39m([32m'A/B/C diagram layout follows the model'[39m[33m,[39m () [33m=>[39m {
+    [90m   |[39m [31m^[39m
+    [90m 10|[39m   [35mfor[39m ([35mconst[39m rods [35mof[39m [[[34m1[39m][33m,[39m [[34m2[39m][33m,[39m [[34m1[39m[33m,[39m [34m2[39m]] [35mas[39m [33mPosition[39m[][]) {
+    [90m 11|[39m     [34mit[39m([32m`rods [39m[36m${[39mrods[33m.[39m[34mjoin[39m([32m'+'[39m)[36m}[39m[32m: raised exactly when held`[39m[33m,[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/model/reentry.test.ts[2m [ tests/model/reentry.test.ts ][22m
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'config')[39m
+[36m [2m❯[22m tests/model/reentry.test.ts:[2m10:1[22m[39m
+    [90m  8|[39m import type { CardRecord, HoleState, Written } from '../../src/model/t…
+    [90m  9|[39m
+    [90m 10|[39m [34mdescribe[39m([32m'contradiction rules (9 cases)'[39m[33m,[39m () [33m=>[39m {
+    [90m   |[39m [31m^[39m
+    [90m 11|[39m   [35mconst[39m table[33m:[39m [[33mWritten[39m[33m,[39m [33mHoleState[39m[33m,[39m string [33m|[39m [35mnull[39m][] [33m=[39m [
+    [90m 12|[39m     [[32m'yes'[39m[33m,[39m [32m'open'[39m[33m,[39m [35mnull[39m][33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/model/review-findings.test.ts[2m [ tests/model/review-findings.test.ts ][22m
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'config')[39m
+[36m [2m❯[22m tests/model/review-findings.test.ts:[2m8:1[22m[39m
+    [90m  6|[39m [35mimport[39m type { [33mCardRecord[39m } [35mfrom[39m [32m'../../src/model/types'[39m[33m;[39m
+    [90m  7|[39m
+    [90m  8|[39m describe('review finding 4: a control character must not merge two dif…
+    [90m   |[39m [31m^[39m
+    [90m  9|[39m   it('different labels split by \\u001f give different kit keys and ID…
+    [90m 10|[39m     [35mconst[39m a [33m=[39m [{ label[33m:[39m [32m'Ride\u001fWater?'[39m }[33m,[39m { label[33m:[39m [32m'Pets?'[39m }][33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/model/sortMachine.test.ts[2m [ tests/model/sortMachine.test.ts ][22m
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'config')[39m
+[36m [2m❯[22m tests/model/sortMachine.test.ts:[2m11:1[22m[39m
+    [90m  9|[39m const finish = (s: SortState) => apply(s, { type: 'STEP', gen: s.gen }…
+    [90m 10|[39m
+    [90m 11|[39m [34mdescribe[39m([32m'sort state machine'[39m[33m,[39m () [33m=>[39m {
+    [90m   |[39m [31m^[39m
+    [90m 12|[39m   it('opens ready with Ride + Interpreter on the demo deck and no resu…
+    [90m 13|[39m     [35mconst[39m s [33m=[39m [34minitialSortState[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/model/triage.test.ts[2m [ tests/model/triage.test.ts ][22m
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'config')[39m
+[36m [2m❯[22m tests/model/triage.test.ts:[2m7:1[22m[39m
+    [90m  5|[39m import { DEMO_CARDS, PRACTICE_CARDS, PRACTICE_TARGET_ID } from '../../…
+    [90m  6|[39m
+    [90m  7|[39m [34mdescribe[39m([32m'triage (R11.3)'[39m[33m,[39m () [33m=>[39m {
+    [90m   |[39m [31m^[39m
+    [90m  8|[39m   it('P6a partitions any deck; no searched card holds Unknown or Uncle…
+    [90m  9|[39m     fc[33m.[39m[34massert[39m(fc[33m.[39m[34mproperty[39m([34mdeckArb[39m([32m'free'[39m)[33m,[39m ({ cards }) [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/ideal/sort.property.test.ts[2m [ tests/ideal/sort.property.test.ts ][22m
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'config')[39m
+[36m [2m❯[22m tests/ideal/sort.property.test.ts:[2m16:1[22m[39m
+    [90m 14|[39m const heldMap = (r: ReturnType<typeof run>) => new Map(r.held.map((h) …
+    [90m 15|[39m
+    [90m 16|[39m [34mdescribe[39m([32m'ideal sort properties'[39m[33m,[39m () [33m=>[39m {
+    [90m   |[39m [31m^[39m
+    [90m 17|[39m   it('P1 complete, correctly encoded decks: released set equals the wr…
+    [90m 18|[39m     fc.assert(fc.property(withRods(deckArb('derived')), ({ kit, cards,…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯[22m[39m
+

@@ -1,0 +1,29 @@
+/* Needlefall palette and type tokens (design §4). Contrast pairs are checked in tests/arch/contrast.test.ts. */
+:root {
+  --paper: #F6F0E1;
+  --paper-edge: #E3D8BE;
+  --ink: #23262A;
+  --ink-soft: #4A4F55;
+  --table: #0F3B47;
+  --table-deep: #0A2C35;
+  --rod: #E8793E;
+  --warn-ink: #9E3A2B;
+
+  --font-text: 'Fira Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Consolas', monospace;
+
+  --radius: 3px;
+  --focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+
+  --t-rise: 450ms;
+  --t-pause: 650ms;
+  --t-settle: 450ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-rise: 0ms;
+    --t-pause: 0ms;
+    --t-settle: 0ms;
+  }
+}

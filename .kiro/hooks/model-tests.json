@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Needlefall model and geometry tests",
+      "trigger": "PostFileSave",
+      "description": "When a sorting, geometry, comparison or fit source file is saved, run the deterministic model tests (shell command, no agent call). Writes nothing under src/, so it cannot retrigger itself.",
+      "matcher": "[\\\\/]src[\\\\/](model|physical|written|compare|fit)[\\\\/][^\\\\/]*(\\.ts)?$|[\\\\/]src[\\\\/]model[\\\\/]data[\\\\/][^\\\\/]+\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/hook-run.mjs",
+        "timeout": 120
+      }
+    }
+  ]
+}
